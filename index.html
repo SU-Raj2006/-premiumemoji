@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡Premium Emoji Copy & paste | Liquid Glass Experience</title>
+    <meta name="description"
+        content="Discover thousands of high-resolution emojis across an Apple-inspired liquid glass experience. Copy instantly, track real-time trends, and curate your favorites seamlessly.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="file:///C:/Users/Suraj%20kumar/OneDrive/Desktop/fevicon%20star.ico" type="fevicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js" defer></script>
+</head>
+
+<body>
+
+    <div class="aurora-container">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-blue"></div>
+        <div class="blob blob-cyan"></div>
+        <div class="blob blob-pink"></div>
+    </div>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" aria-label="Emoji Gallery Home">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">premium<span class="gradient-text">Emoji</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="favFilterBtn" class="nav-btn" aria-label="View Favorites" title="View Favorites">
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="badge" id="favBadge">0</span>
+                </button>
+                <button id="themeToggle" class="nav-btn" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-layout">
+
+        <header class="hero-section">
+            <h1 class="hero-title animate-fade-in">Discover Thousands of <br><span class="gradient-text">Premium
+                    Emojis</span></h1>
+            <p class="hero-subtitle animate-fade-in-delayed">An exquisite, fluid, glassmorphic exploration engine driven
+                by live data. Copy instantly, curate your favorites, and enjoy smooth interactions.
+                Emoji are supported On android, Iphone, Mackbook, Linux, Windows And Its Also
+                Copy And Patse In Instagram, Whatsapp, Telegram, Snapchat, Twitter And All social Media Platforms.
+            </p>
+        </header>
+
+
+
+        <section class="stats-panel" aria-label="Website Statistics">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-face-smile-wink"></i></div>
+                <div class="stat-info">
+                    <h3 class="stat-counter" id="statTotal" data-target="1500">0</h3>
+                    <p class="stat-label">Total Emojis</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div class="stat-info">
+                    <h3 class="stat-counter" id="statFavs">0</h3>
+                    <p class="stat-label">Your Favorites</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-copy"></i></div>
+                <div class="stat-info">
+                    <h3 class="stat-counter" id="statCopied">0</h3>
+                    <p class="stat-label">Total Copied</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="control-hub">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search emojis by name or keyword..."
+                    aria-label="Search emojis">
+                <button id="clearSearch" class="clear-btn" aria-label="Clear Search"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="category-scroll-container">
+                <div class="category-chips" id="categoryChips" role="tablist" aria-label="Emoji Categories">
+                    <button class="chip active" data-category="all" role="tab" aria-selected="true">All</button>
+                    <button class="chip" data-category="smileys-emotion" role="tab"
+                        aria-selected="false">Smileys😊</button>
+                    <button class="chip" data-category="people-body" role="tab"
+                        aria-selected="false">People🧑‍🤝‍🧑</button>
+                    <button class="chip" data-category="animals-nature" role="tab"
+                        aria-selected="false">Animals🦁</button>
+                    <button class="chip" data-category="food-drink" role="tab" aria-selected="false">Food🥘</button>
+                    <button class="chip" data-category="travel-places" role="tab"
+                        aria-selected="false">Travel✈️</button>
+                    <button class="chip" data-category="activities" role="tab"
+                        aria-selected="false">Activities🎉</button>
+                    <button class="chip" data-category="objects" role="tab" aria-selected="false">Objects👓</button>
+                    <button class="chip" data-category="symbols" role="tab" aria-selected="false">Symbols⚠️</button>
+                    <button class="chip" data-category="flags" role="tab" aria-selected="false">Flags🚩</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-container">
+            <div class="emoji-grid" id="skeletonGrid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <div class="emoji-grid hidden" id="emojiGrid" aria-live="polite"></div>
+
+            <div class="error-state hidden" id="errorState">
+                <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+                <h2>Failed to Load Emojis</h2>
+                <p>We ran into a connection issue with the live data source.</p>
+                <button id="retryBtn" class="retry-action-btn"><i class="fa-solid fa-rotate-right"></i> Try
+                    Again</button>
+            </div>
+
+            <div class="empty-state hidden" id="emptyState">
+                <i class="fa-solid fa-cloud-moon empty-icon"></i>
+                <h2>No Emojis Found</h2>
+                <p>We couldn't find anything matching your current query or filters.</p>
+            </div>
+
+            <div class="scroll-loader hidden" id="scrollLoader">
+                <div class="spinner"></div>
+                <p>Loading more expressions...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ShareThis BEGINS -->
+    <div class="sharethis-share-buttons" data-type="sticky-share-buttons">
+        <span data-network="facebook"></span>
+        <span data-network="twitter"></span>
+        <span data-network="linkedin"></span>
+        <span data-network="email"></span>
+        <span data-network="sharethis"></span>
+    </div>
+    <!-- ShareThis ENDS -->
+
+    <!--footer-->
+     <footer class="glass-footer">
+        <p> &copy;premiumemoji Copyright 2026 All Rights Reserved.</p>
+
+
+
+        <div class="flex-container">
+            <button class="nav-btn" onclick="openPage('aboutContent')">About Us</button>
+            <button class="nav-btn" onclick="openPage('privacyContent')">Privacy Policy</button>
+        </div>
+    </footer>
+    <!--footer-->
+
+    <div id="aboutContent" class="full-page-overlay">
+        <button class="close-btn" onclick="closePage('aboutContent')">×</button>
+        <div class="content-inner">
+            <h2>About Us: The Liquid Glass Experience</h2>
+            <p>Welcome to the ⚡Premium Emoji Copy & paste | Liquid Glass Experience – the next evolution of digital
+                expression. We don’t just host emojis; we craft them into fluid, hyper-realistic art pieces designed to
+                make your digital spaces look and feel premium.
+
+                Our Liquid Glass collection redefines the classic emoji. By blending high-gloss translucency, dynamic
+                internal refractions, and smooth, organic curves, we’ve created a visual experience that feels less like
+                flat pixels and more like physical, physical glass floating on your screen.</p>
+            <p>Our mission is to make digital communication more fun and expressive by providing a simple, fast, and
+                user-friendly emoji collection. Whether you're chatting with friends, creating social media posts,
+                writing blogs, or designing content, we help you find the perfect emoji in seconds.</p>
+
+            <h2>What Sets Our Emojis Apart</h2>
+            <p>Our emojis stand out due to their unique liquid glass design, offering a premium feel and visual appeal
+                that sets them apart from conventional emojis.</p>
+            <p><b>The Liquid Glass Aesthetic:</b> Every icon features meticulous ray-traced lighting, realistic depth,
+                and a glossy finish that reacts beautifully to both light and dark modes.</p>
+
+            <p><b>Zero-Friction Copy & Paste:</b> No clunky software or sign-ups required. One click copies your chosen
+                emoji instantly to your clipboard, perfectly formatted for iOS, Android, web, and design software.</p>
+        </div>
+    </div>
+
+    <div id="privacyContent" class="full-page-overlay">
+        <button class="close-btn" onclick="closePage('privacyContent')">×</button>
+        <div class="content-inner">
+            <h2>privacy policy</h2>
+            <p>At Premium Emoji, we believe your privacy should be just like our Liquid Glass aesthetic: completely
+                transparent, flawlessly clean, and entirely seamless.</p>
+            <p>Because our platform is a lightweight utility designed for instant copy-and-paste functionality, we have
+                no interest in tracking your identity or harvesting your personal data. Here is exactly how we handle
+                your privacy.</p>
+
+            <h3><b>1. Zero Account Requirements</b></h3>
+            <p>You do not need to create an account, log in, or provide an email address to use the Liquid Glass
+                Experience. You arrive, copy your premium emojis, and leave—leaving no digital footprint behind.</p>
+
+
+            <h3><b>2. Clipboard Security</b></h3>
+            <p>Our one-click copy mechanism operates entirely within your local web browser.
+
+                We never view, store, or log the contents of your clipboard.
+
+                Once you click copy, the data is handled strictly by your device's native operating system.</p>
+
+
+            <h3><b>3. No Tracking or Analytics</b></h3>
+            <p>We do not use third-party analytics, cookies, or tracking pixels. Your browsing behavior, search queries,
+                and emoji selections remain private and unmonitored.</p>
+            <h3><b>4. Minimal Data Collection</b></h3>
+            <p>The only data we collect is aggregate usage statistics (e.g., total emojis copied, most popular
+                categories) to improve the platform. This data is anonymized and cannot be traced back to any individual
+                user.</p>
+
+            <p>We use minimal local storage purely to enhance your user experience (for example, remembering if you
+                prefer Light Mode or Dark Mode, or saving a quick list of your "Recently Copied" emojis). These stay on
+                your device and are never sent to external servers.</p>
+        </div>
+    </div>
+    <div class="toast-notification" id="toast" role="alert" aria-hidden="true">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message">Emoji Copied to Clipboard!</span>
+    </div>
+
+    <button id="scrollToTop" class="scroll-top-btn" aria-label="Scroll back to top" title="Scroll to Top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
